@@ -1,0 +1,701 @@
+
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#c9eefa">
+<title>BALA CARE</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{
+--ink:#292541;--purple:#393052;--violet:#897bd1;
+--blue:#c8eff9;--sky:#e5f7fc;--lav:#eae6ff;
+--pink:#ffe5e9;--green:#e3f4e9;--bg:#f7f8fc;
+--muted:#89879b;--white:#fff;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#e7f4f9;color:var(--ink);font-family:'DM Sans',sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.app{max-width:1250px;min-height:100vh;margin:auto;background:var(--bg);position:relative;overflow:hidden}
+header{height:72px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 5%;position:sticky;top:0;z-index:20;border-bottom:1px solid #efedf5}
+.logo{font-size:23px;font-weight:800;letter-spacing:-1px}.logo span{color:var(--violet)}
+.top-actions{display:flex;align-items:center;gap:9px}
+.circle{border:0;background:#f4f2fa;border-radius:50%;width:38px;height:38px;font-size:17px}
+.avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#f5d4ce,#c5d9ff);display:grid;place-items:center;font-size:21px}
+.screen{display:none;padding:30px 6% 115px;animation:fade .3s}
+.screen.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+h1{font-size:clamp(29px,4vw,39px);letter-spacing:-1.4px;margin:7px 0 12px}
+h2{font-size:23px;letter-spacing:-.6px;margin:0 0 10px}
+h3{font-size:16px;margin:7px 0}
+p{line-height:1.6}
+small,.muted{color:var(--muted)}
+small{font-size:11px}
+.eyebrow{font-size:10px;font-weight:800;letter-spacing:2px;color:#8979cf}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.card{background:#fff;border:1px solid #f0eef5;border-radius:22px;padding:18px;box-shadow:0 6px 22px #39305209}
+.card.soft{background:#e4f4fa;border:0}
+.card.lav{background:#eae6ff;border:0}
+.card.pink{background:#ffedf0;border:0}
+.card.green{background:#e9f5ec;border:0}
+.icon{font-size:27px;margin-bottom:8px}
+.card p{font-size:12px;color:var(--muted);margin-bottom:0}
+.btn{border:0;background:var(--purple);color:#fff;padding:13px 18px;border-radius:14px;font-weight:700}
+.btn.light{background:#eeecfa;color:var(--purple)}
+.btn.blue{background:#d9f2fa;color:var(--ink)}
+.btn.small{padding:9px 12px;font-size:12px}
+.btn.full{width:100%;margin-top:10px}
+.profile{display:flex;align-items:center;gap:14px;background:#dedfff;padding:17px;border-radius:22px;margin:17px 0}
+.child{width:63px;height:63px;border-radius:19px;background:linear-gradient(135deg,#f6d5d0,#b5e3f4);display:grid;place-items:center;font-size:34px}
+.profile-info{flex:1}.profile-info h3{font-size:18px;margin:3px 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.stat{background:white;padding:14px 11px;border-radius:18px;min-height:103px}
+.stat strong{display:block;font-size:24px;margin:8px 0 3px}
+.stat small{font-size:10px}
+.hero{background:linear-gradient(120deg,#c5edfa,#dcdafa);border-radius:25px;padding:23px;margin:15px 0;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:130px;height:130px;border-radius:50%;background:#a9c9f6;right:-20px;top:20px;opacity:.65}
+.hero h2,.hero p,.hero button{position:relative;z-index:1;max-width:70%}
+.hero button{border:0;background:#fff;border-radius:50%;width:43px;height:43px;font-size:18px}
+.section-title{margin:25px 0 13px}
+.section-title h2{margin:0}
+.item{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #f0eff5}
+.item:last-child{border:0}
+.item-icon{width:43px;height:43px;border-radius:14px;background:#e6f5fb;display:grid;place-items:center;font-size:21px;flex-shrink:0}
+.item-main{flex:1;min-width:0}
+.item-main b{font-size:13px}
+.item-main small{display:block;margin-top:4px}
+.field{margin:13px 0}
+.field label{display:block;font-size:12px;font-weight:700;margin-bottom:7px}
+.field input,.field select,.field textarea{width:100%;border:1px solid #e8e5ef;background:#fafaff;padding:13px;border-radius:12px;outline:none;color:var(--ink)}
+.field textarea{min-height:90px;resize:vertical}
+.field input:focus,.field textarea:focus{border-color:var(--violet)}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:5px 0 14px}
+.chip{border:0;border-radius:30px;background:#e4f5fa;padding:10px 14px;white-space:nowrap;font-size:11px;font-weight:700;color:var(--ink)}
+.chip.active{background:var(--purple);color:white}
+.article{border-radius:19px;overflow:hidden;background:#fff}
+.article-art{height:105px;display:grid;place-items:center;font-size:43px}
+.article-body{padding:13px}
+.article-body b{font-size:12px;line-height:1.5;display:block}
+.article-body small{font-size:10px}
+.bottom{position:fixed;z-index:30;bottom:0;left:50%;transform:translateX(-50%);width:min(1250px,100%);height:76px;background:#fff;border-top:1px solid #efedf5;display:flex;justify-content:space-around;align-items:center;padding-bottom:env(safe-area-inset-bottom)}
+.nav{border:0;background:none;color:#a09cab;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;min-width:50px}
+.nav span{font-size:21px}
+.nav.active{color:var(--purple);font-weight:800}
+.nav.add span{background:var(--purple);color:white;padding:8px 15px;border-radius:15px;margin-top:-16px}
+.bar{height:9px;background:#efedf5;border-radius:20px;overflow:hidden;margin:10px 0}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#9a8bdb,#a6dff0);border-radius:20px}
+.badge{background:#eeebfb;color:#7567b9;padding:6px 9px;border-radius:20px;font-size:10px}
+.graph{height:170px;background:#f0efff;border-radius:17px;margin:15px 0;overflow:hidden}
+.graph svg{width:100%;height:100%}
+.qr-cover{min-height:100vh;background:linear-gradient(140deg,#c6ebf7,#e7e5ff);display:flex;align-items:center;justify-content:center;padding:22px}
+.qr-box{max-width:850px;width:100%;background:#fff;border-radius:30px;padding:35px;display:grid;grid-template-columns:1fr 260px;gap:25px;align-items:center;box-shadow:0 20px 70px #28385c18}
+.qr-box h1{font-size:60px;margin:15px 0}.qr-box h1 span{color:var(--violet)}
+.qr-area{background:#f8f8ff;border-radius:20px;padding:18px;text-align:center}
+.qr-area img{width:190px;height:190px;display:block;margin:auto}
+.qr-area button{border:0;background:var(--purple);color:#fff;padding:10px;border-radius:10px}
+.chat{background:#f4f2fb;border-radius:18px;padding:13px;margin:10px 0;font-size:13px;line-height:1.6}
+.chat.user{background:#e0f4fa;text-align:right}
+.memory{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.memory img{width:100%;height:110px;object-fit:cover;border-radius:15px}
+.notice{padding:13px;border-radius:14px;background:#fff4dc;color:#765e29;font-size:12px;line-height:1.5;margin:12px 0}
+.onboarding{position:fixed;inset:0;background:linear-gradient(145deg,#c7edf8,#e7e3ff);z-index:100;display:none;align-items:center;justify-content:center;padding:20px}
+.onboarding.show{display:flex}
+.onboard-card{background:white;border-radius:28px;padding:30px;max-width:430px;width:100%;text-align:center}
+.onboard-illustration{font-size:80px;margin:20px}
+#toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#393052;color:white;padding:12px 18px;border-radius:20px;font-size:12px;display:none;z-index:100}
+@media(min-width:850px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:600px){
+ header{height:62px;padding:0 4%}
+ .screen{padding:23px 4% 105px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .card{padding:14px;border-radius:18px}
+ .stats{gap:7px}.stat{padding:11px 8px}.stat strong{font-size:21px}
+ .qr-box{grid-template-columns:1fr;text-align:center;padding:24px}
+ .qr-box h1{font-size:48px}.qr-area{max-width:260px;margin:auto;width:100%}
+}
+</style>
+</head>
+<body>
+
+<!-- FIRST SCREEN: QR -->
+<section class="qr-cover" id="qrCover">
+ <div class="qr-box">
+  <div>
+   <div class="eyebrow">YOUR FAMILY DIGITAL COMPANION</div>
+   <h1>BALA<br><span>CARE.</span></h1>
+   <p>Бала дамуының әр кезеңінде ата-анаға арналған ақылды цифрлық көмекші.</p>
+   <p class="muted">Development · Health · Learning · Family</p>
+   <button class="btn" onclick="enterApp()">Қосымшаны ашу →</button>
+  </div>
+  <div class="qr-area">
+   <div id="qrCode">
+    <div style="font-size:60px">▦</div>
+    <b>YOUR QR CODE</b>
+    <p class="muted">Сайт сілтемесі қосылған соң QR-код пайда болады.</p>
+   </div>
+   <p><b>BALA CARE APP</b></p>
+   <small>Scan to explore</small>
+  </div>
+ </div>
+</section>
+
+<!-- ONBOARDING -->
+<div class="onboarding" id="onboarding">
+ <div class="onboard-card">
+  <div class="eyebrow">WELCOME TO BALA CARE</div>
+  <div class="onboard-illustration">🧸</div>
+  <h2>Әр кішкентай қадам маңызды!</h2>
+  <p class="muted">Балаңыздың даму жолын бірге бақылап, пайдалы ақпарат алыңыз.</p>
+  <button class="btn full" onclick="finishOnboarding()">Бастайық →</button>
+  <button class="btn light full" onclick="finishOnboarding()">Өткізіп жіберу</button>
+ </div>
+</div>
+
+<div class="app" id="app" style="display:none">
+<header>
+ <div class="logo">BALA <span>CARE</span></div>
+ <div class="top-actions">
+  <div class="avatar">👶🏻</div>
+  <button class="circle" onclick="go('assistant')">✧</button>
+  <button class="circle" onclick="go('reminders')">♧</button>
+  <button class="circle" onclick="go('profile')">⚙</button>
+ </div>
+</header>
+
+<!-- HOME -->
+<section class="screen active" id="home">
+ <div class="eyebrow">YOUR FAMILY SPACE</div>
+ <h1 id="welcome">Welcome, parents! ✨</h1>
+ <div class="profile">
+  <div class="child">👶🏻</div>
+  <div class="profile-info">
+   <small>CHILD PROFILE</small>
+   <h3 id="homeName">Кішкентайыңыз</h3>
+   <small id="homeAge">Профильді толтырыңыз</small>
+  </div>
+  <button class="circle" onclick="go('profile')">✎</button>
+ </div>
+ <div class="stats">
+  <div class="stat"><small>🩺 Қабылдаулар</small><strong id="statRem">0</strong><small>Жоспарланған</small></div>
+  <div class="stat"><small>📏 Өлшемдер</small><strong id="statMeasure">0</strong><small>Жазба</small></div>
+  <div class="stat"><small>⭐ Жетістіктер</small><strong id="statPoints">0</strong><small>Белгі</small></div>
+ </div>
+ <div class="hero">
+  <div class="eyebrow">TODAY'S JOURNEY</div>
+  <h2>Growing with love 💜</h2>
+  <p class="muted">Бүгінгі кішкентай қадам — ертеңгі үлкен жетістік.</p>
+  <button onclick="go('journey')">▶</button>
+ </div>
+ <div class="section-title row"><h2>Explore your app</h2><small>DISCOVER</small></div>
+ <div class="grid">
+  <div class="card soft" onclick="go('activities')"><div class="icon">🎨</div><h3>Daily Activities</h3><p>Бүгінгі ойындар мен тапсырмалар</p></div>
+  <div class="card lav" onclick="go('measurements')"><div class="icon">📈</div><h3>Growth Tracker</h3><p>Өлшемдер мен тарих</p></div>
+  <div class="card pink" onclick="go('academy')"><div class="icon">🎓</div><h3>Parent Academy</h3><p>Ата-аналарға арналған білім</p></div>
+  <div class="card green" onclick="go('memory')"><div class="icon">📸</div><h3>Memory Book</h3><p>Естеліктер мен жетістіктер</p></div>
+ </div>
+ <div class="section-title row"><h2>For your family</h2><button class="btn small light" onclick="go('advice')">Барлығы →</button></div>
+ <div class="grid">
+  <div class="card"><div class="icon">🧬</div><h3>Genetic literacy</h3><p>Генетика туралы түсінікті ақпарат.</p></div>
+  <div class="card"><div class="icon">🩺</div><h3>Specialists</h3><p>Мамандар туралы мәлімет.</p></div>
+ </div>
+</section>
+
+<!-- ADVICE -->
+<section class="screen" id="advice">
+ <div class="eyebrow">PARENTING LIBRARY</div><h1>Advice & ideas</h1>
+ <p class="muted">Отбасыңызға арналған пайдалы материалдар.</p>
+ <div class="tabs">
+  <button class="chip active" onclick="filterArticles('all',this)">All</button>
+  <button class="chip" onclick="filterArticles('health',this)">Health</button>
+  <button class="chip" onclick="filterArticles('learn',this)">Play & Learn</button>
+  <button class="chip" onclick="filterArticles('parent',this)">Parenting</button>
+ </div>
+ <div class="grid" id="articles">
+  <div class="article" data-type="health"><div class="article-art" style="background:#d9f2fa">🩺</div><div class="article-body"><b>Профилактикалық тексерулердің маңызы</b><small>HEALTH · 5 MIN</small></div></div>
+  <div class="article" data-type="learn"><div class="article-art" style="background:#e8e3ff">🧩</div><div class="article-body"><b>Ойын арқылы үйрену</b><small>PLAY · 4 MIN</small></div></div>
+  <div class="article" data-type="parent"><div class="article-art" style="background:#ffe8e9">💜</div><div class="article-body"><b>Баламен сапалы уақыт өткізу</b><small>PARENTING · 6 MIN</small></div></div>
+  <div class="article" data-type="health"><div class="article-art" style="background:#e2f3e8">🥦</div><div class="article-body"><b>Тамақтану мен күн тәртібі</b><small>HEALTH · 5 MIN</small></div></div>
+  <div class="article" data-type="health"><div class="article-art" style="background:#e5eaff">🧬</div><div class="article-body"><b>Генетикалық сауаттылық</b><small>GUIDE · 7 MIN</small></div></div>
+  <div class="article" data-type="learn"><div class="article-art" style="background:#fff0df">📚</div><div class="article-body"><b>Сөйлеуді дамытуға арналған ойындар</b><small>PLAY · 4 MIN</small></div></div>
+ </div>
+ <div class="notice">Ақпараттық материалдар дәрігердің жеке кеңесін алмастырмайды.</div>
+</section>
+
+<!-- JOURNEY -->
+<section class="screen" id="journey">
+ <div class="eyebrow">MY DEVELOPMENT JOURNEY</div><h1>Growing together 🌱</h1>
+ <p class="muted">Даму кезеңдері мен отбасылық жетістіктерді белгілеңіз.</p>
+ <div class="card">
+  <div class="row"><h3>Даму күнтізбесі</h3><span class="badge">MILESTONES</span></div>
+  <div class="item"><div class="item-icon">👶</div><div class="item-main"><b>0–6 ай</b><small>Сезім мүшелері, дыбысқа назар аудару, қозғалыс.</small></div></div>
+  <div class="item"><div class="item-icon">🧸</div><div class="item-main"><b>6–12 ай</b><small>Заттарды зерттеу, қарым-қатынас, қозғалыс.</small></div></div>
+  <div class="item"><div class="item-icon">🚶</div><div class="item-main"><b>1–2 жас</b><small>Алғашқы сөздер, қоршаған ортаны тану.</small></div></div>
+  <div class="item"><div class="item-icon">🎨</div><div class="item-main"><b>2–3 жас</b><small>Сөйлеу, ойын, өздігінен әрекет ету.</small></div></div>
+  <div class="item"><div class="item-icon">📚</div><div class="item-main"><b>3–5 жас</b><small>Әлеуметтік және танымдық дағдылар.</small></div></div>
+  <div class="notice">Бұл кезеңдер жалпы бағдар ғана. Әр баланың даму қарқыны жеке. Алаңдаушылық болса, педиатрмен кеңесіңіз.</div>
+ </div>
+ <div class="section-title"><h2>My milestones</h2></div>
+ <div class="card">
+  <div class="field"><label>Жетістік атауы</label><input id="milestoneName" placeholder="Мысалы: Жаңа сөз үйренді"></div>
+  <div class="field"><label>Күні</label><input id="milestoneDate" type="date"></div>
+  <button class="btn full" onclick="addMilestone()">+ Жетістік қосу</button>
+  <div id="milestones"></div>
+ </div>
+</section>
+
+<!-- ACTIVITIES -->
+<section class="screen" id="activities">
+ <div class="eyebrow">LITTLE MOMENTS, BIG DISCOVERIES</div><h1>Daily Activities 🎨</h1>
+ <p class="muted">Бүгін бірге орындауға болатын шағын тапсырмалар.</p>
+ <div class="card soft"><h2>Today's family challenge</h2><p>Балаңызбен бірге 10 минут кітап қарап, суреттерді талқылаңыз.</p><button class="btn" onclick="completeActivity(this)">Орындадым ✓</button></div>
+ <div class="section-title"><h2>Activity collection</h2></div>
+ <div class="grid">
+  <div class="card"><div class="icon">📖</div><h3>Story time</h3><p>Суреттерді бірге қарап, оқиға құрастырыңыз.</p><button class="btn light small" onclick="completeActivity(this)">Done</button></div>
+  <div class="card"><div class="icon">🎵</div><h3>Music moment</h3><p>Әуен тыңдап, ырғаққа бірге қимылдаңыз.</p><button class="btn light small" onclick="completeActivity(this)">Done</button></div>
+  <div class="card"><div class="icon">🖍️</div><h3>Creative time</h3><p>Қағазға сурет салып, түстерді атаңыз.</p><button class="btn light small" onclick="completeActivity(this)">Done</button></div>
+  <div class="card"><div class="icon">🧸</div><h3>Play together</h3><p>Қарапайым ойын арқылы қарым-қатынас жасаңыз.</p><button class="btn light small" onclick="completeActivity(this)">Done</button></div>
+ </div>
+ <p class="muted">Тапсырмаларды баланың жасына, қызығушылығына және мүмкіндігіне сай таңдаңыз.</p>
+</section>
+
+<!-- MEASUREMENTS -->
+<section class="screen" id="measurements">
+ <div class="eyebrow">CHILD HEALTH TRACKER</div><h1>Measurements 📈</h1>
+ <p class="muted">Бой мен салмақ туралы жазбаларды сақтаңыз.</p>
+ <div class="card">
+  <div class="row"><h3>Latest measurements</h3><span class="badge">MY RECORDS</span></div>
+  <div class="stats">
+   <div class="stat"><small>Weight</small><strong id="weightDisplay">—</strong><small>kg</small></div>
+   <div class="stat"><small>Height</small><strong id="heightDisplay">—</strong><small>cm</small></div>
+   <div class="stat"><small>Records</small><strong id="recordCount">0</strong><small>Saved</small></div>
+  </div>
+  <div class="graph"><svg viewBox="0 0 500 170" preserveAspectRatio="none"><path d="M0 140 C80 130 140 125 210 100 S360 65 500 20 L500 150 C350 155 150 160 0 160Z" fill="#dcdafa"/><path d="M0 140 C80 130 140 125 210 100 S360 65 500 20" stroke="#8175c5" stroke-width="3" fill="none" stroke-dasharray="5 5"/></svg></div>
+  <small>График — демонстрациялық үлгі. Медициналық норматив емес.</small>
+  <button class="btn full" onclick="go('addMeasure')">＋ Add new measurements</button>
+ </div>
+ <div class="section-title"><h2>History</h2></div>
+ <div class="card" id="measureHistory"><p class="muted">Әзірге жазба жоқ.</p></div>
+</section>
+
+<section class="screen" id="addMeasure">
+ <div class="eyebrow">NEW HEALTH RECORD</div><h1>Add measurements</h1>
+ <div class="card">
+  <div class="field"><label>Салмақ (кг)</label><input id="weightInput" type="number" step=".1" placeholder="13"></div>
+  <div class="field"><label>Бой (см)</label><input id="heightInput" type="number" step=".1" placeholder="93"></div>
+  <div class="field"><label>Күні</label><input id="measureDate" type="date"></div>
+  <button class="btn full" onclick="saveMeasure()">Сақтау</button>
+  <button class="btn light full" onclick="go('measurements')">Артқа</button>
+ </div>
+</section>
+
+<!-- SPECIALISTS -->
+<section class="screen" id="specialists">
+ <div class="eyebrow">PROFESSIONAL SUPPORT</div><h1>Find a Specialist 🩺</h1>
+ <p class="muted">Бала денсаулығы мен дамуына қолдау көрсететін мамандар.</p>
+ <div class="grid">
+  <div class="card"><div class="icon">🩺</div><h3>Педиатр</h3><p>Жалпы денсаулықты бақылау, профилактикалық тексерулер.</p><button class="btn light small" onclick="specialistInfo('Педиатр')">Толығырақ</button></div>
+  <div class="card"><div class="icon">🗣️</div><h3>Логопед</h3><p>Сөйлеу және тілдік дағдыларды дамытуға қолдау.</p><button class="btn light small" onclick="specialistInfo('Логопед')">Толығырақ</button></div>
+  <div class="card"><div class="icon">🧩</div><h3>Психолог</h3><p>Эмоциялық және әлеуметтік даму мәселелерінде қолдау.</p><button class="btn light small" onclick="specialistInfo('Психолог')">Толығырақ</button></div>
+  <div class="card"><div class="icon">🧬</div><h3>Генетик</h3><p>Тұқым қуалайтын ерекшеліктер бойынша кеңес.</p><button class="btn light small" onclick="specialistInfo('Генетик')">Толығырақ</button></div>
+ </div>
+ <div class="card" style="margin-top:14px"><h3>Кеңеске дайындық</h3><p class="muted">Сұрақтарыңызды, байқаған өзгерістеріңізді және бұрынғы тексерулер туралы мәліметтерді жазып алыңыз.</p></div>
+</section>
+
+<!-- ACADEMY -->
+<section class="screen" id="academy">
+ <div class="eyebrow">LEARN · UNDERSTAND · SUPPORT</div><h1>Parent Academy 🎓</h1>
+ <p class="muted">Ата-аналарға арналған шағын білім орталығы.</p>
+ <div class="card lav"><h2>Myth or Truth?</h2><p>Білімді ойын арқылы тексеріңіз.</p><button class="btn" onclick="go('quiz')">Ойынды бастау →</button></div>
+ <div class="section-title"><h2>Learning modules</h2></div>
+ <div class="card">
+  <div class="item"><div class="item-icon">🧠</div><div class="item-main"><b>Баланың даму ерекшеліктері</b><small>Даму туралы негізгі түсініктер</small></div><span class="badge">01</span></div>
+  <div class="item"><div class="item-icon">🧬</div><div class="item-main"><b>Генетикалық сауаттылық</b><small>Тұқым қуалаушылық туралы</small></div><span class="badge">02</span></div>
+  <div class="item"><div class="item-icon">🩺</div><div class="item-main"><b>Профилактика</b><small>Медициналық бақылаудың маңызы</small></div><span class="badge">03</span></div>
+  <div class="item"><div class="item-icon">🤝</div><div class="item-main"><b>Ерте қолдау</b><small>Маманға жүгіну жолдары</small></div><span class="badge">04</span></div>
+ </div>
+ <div class="notice">Бұл бөлім ақпараттық-ағартушылық мақсатта жасалған.</div>
+</section>
+
+<!-- QUIZ -->
+<section class="screen" id="quiz">
+ <div class="eyebrow">PARENT KNOWLEDGE CHECK</div><h1>Myth or Truth? ✨</h1>
+ <div class="card">
+  <div class="row"><small id="quizNumber">QUESTION 1 / 5</small><span class="badge">MINI QUIZ</span></div>
+  <div class="bar"><i id="quizBar" style="width:20%"></i></div>
+  <h2 id="quizQuestion">Баланың даму қарқыны барлық балада бірдей ме?</h2>
+  <div id="quizOptions"></div>
+  <div id="quizFeedback" class="notice" style="display:none"></div>
+  <button class="btn full" id="quizNext" style="display:none" onclick="nextQuiz()">Келесі →</button>
+ </div>
+</section>
+
+<!-- MEMORY BOOK -->
+<section class="screen" id="memory">
+ <div class="eyebrow">OUR LITTLE MEMORIES</div><h1>Memory Book 📸</h1>
+ <p class="muted">Отбасыңыздың естеліктері мен кішкентай жетістіктері.</p>
+ <div class="card">
+  <div class="field"><label>Естелік атауы</label><input id="memoryTitle" placeholder="Мысалы: Бүгінгі ерекше сәт"></div>
+  <div class="field"><label>Қысқаша сипаттама</label><textarea id="memoryText" placeholder="Осы күн туралы..."></textarea></div>
+  <div class="field"><label>Фото таңдау</label><input id="memoryPhoto" type="file" accept="image/*"></div>
+  <button class="btn full" onclick="addMemory()">Естелікті сақтау ♡</button>
+ </div>
+ <div class="section-title"><h2>Our memories</h2></div>
+ <div id="memoryList" class="grid"></div>
+ <p class="muted">Фотолар мен жазбалар осы құрылғыдағы браузерде сақталады.</p>
+</section>
+
+<!-- AI ASSISTANT -->
+<section class="screen" id="assistant">
+ <div class="eyebrow">YOUR INFORMATION GUIDE</div><h1>BALA Assistant ✧</h1>
+ <p class="muted">Ата-аналарға арналған ақпараттық көмекші.</p>
+ <div class="card">
+  <div class="chat">Сәлем! Мен BALA Assistant. Бала дамуы мен ата-ана сауаттылығы туралы ақпарат табуға көмектесемін. 💜</div>
+  <div id="chatMessages"></div>
+  <div class="field"><input id="chatInput" placeholder="Сұрағыңызды жазыңыз..." onkeydown="if(event.key==='Enter')sendChat()"></div>
+  <button class="btn full" onclick="sendChat()">Жіберу →</button>
+  <div class="tabs">
+   <button class="chip" onclick="quickAsk('Баланың дамуын қалай бақылауға болады?')">Даму</button>
+   <button class="chip" onclick="quickAsk('Профилактикалық тексеру не үшін қажет?')">Профилактика</button>
+   <button class="chip" onclick="quickAsk('Генетикалық кеңес деген не?')">Генетика</button>
+  </div>
+ </div>
+ <div class="notice">Бұл — алдын ала дайындалған ақпараттық көмекші. Диагноз қоймайды және дәрігер кеңесін алмастырмайды.</div>
+</section>
+
+<!-- REMINDERS -->
+<section class="screen" id="reminders">
+ <div class="eyebrow">FAMILY PLANNER</div><h1>Smart Calendar 📅</h1>
+ <p class="muted">Маңызды күндерді жоспарлап, өз тізіміңізді құрыңыз.</p>
+ <div class="card">
+  <div class="field"><label>Оқиға атауы</label><input id="remName" placeholder="Мысалы: Педиатр қабылдауы"></div>
+  <div class="field"><label>Күні</label><input id="remDate" type="date"></div>
+  <button class="btn full" onclick="addReminder()">+ Add event</button>
+ </div>
+ <div class="section-title"><h2>Upcoming events</h2></div>
+ <div class="card" id="remList"><p class="muted">Әзірге оқиға жоқ.</p></div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section class="screen" id="progress">
+ <div class="eyebrow">CELEBRATE LITTLE WINS</div><h1>Family Progress ⭐</h1>
+ <p class="muted">Күнделікті белсенділік пен орындалған тапсырмалар.</p>
+ <div class="grid">
+  <div class="card soft"><div class="icon">🌟</div><h3>First steps</h3><p>Алғашқы тапсырманы орындау</p></div>
+  <div class="card lav"><div class="icon">📚</div><h3>Curious mind</h3><p>Білім бөлімін зерттеу</p></div>
+  <div class="card pink"><div class="icon">💜</div><h3>Memory keeper</h3><p>Алғашқы естелікті сақтау</p></div>
+  <div class="card green"><div class="icon">📅</div><h3>Planner</h3><p>Күнтізбеге оқиға қосу</p></div>
+ </div>
+ <div class="card" style="margin-top:15px"><h3>Жиналған ұпайлар</h3><h1 id="pointsDisplay">0 ⭐</h1><div class="bar"><i id="pointsBar" style="width:0%"></i></div><small>Ұпайлар тапсырмалар мен белсенділіктер үшін беріледі.</small></div>
+</section>
+
+<!-- CONTACTS -->
+<section class="screen" id="contacts">
+ <div class="eyebrow">IMPORTANT INFORMATION</div><h1>Important Contacts ☎</h1>
+ <p class="muted">Отбасыңызға қажетті сенімді байланыстарды сақтаңыз.</p>
+ <div class="card">
+  <div class="field"><label>Маман немесе мекеме атауы</label><input id="contactName" placeholder="Мысалы: Отбасылық дәрігер"></div>
+  <div class="field"><label>Телефон нөмірі</label><input id="contactPhone" type="tel" placeholder="+7 ..."></div>
+  <button class="btn full" onclick="addContact()">+ Байланыс қосу</button>
+ </div>
+ <div class="section-title"><h2>Saved contacts</h2></div>
+ <div class="card" id="contactList"><p class="muted">Әзірге байланыс жоқ.</p></div>
+ <div class="notice">Шұғыл жағдайда жергілікті жедел қызметтерге тікелей хабарласыңыз.</div>
+</section>
+
+<!-- PROFILE / SETTINGS -->
+<section class="screen" id="profile">
+ <div class="eyebrow">FAMILY PROFILE</div><h1>My Profile ♡</h1>
+ <div class="card">
+  <div style="text-align:center;font-size:55px">👶🏻</div>
+  <div class="field"><label>Баланың аты</label><input id="profileName" placeholder="Аты"></div>
+  <div class="field"><label>Туған күні</label><input id="profileBirth" type="date"></div>
+  <button class="btn full" onclick="saveProfile()">Профильді сақтау</button>
+ </div>
+ <div class="section-title"><h2>Settings</h2></div>
+ <div class="card">
+  <div class="field"><label>Тіл / Language</label><select id="language" onchange="changeLanguage()"><option value="kk">Қазақша</option><option value="ru">Русский</option><option value="en">English</option></select></div>
+  <div class="row"><b style="font-size:13px">Үлкен қаріп</b><button class="btn light small" onclick="toggleFont()">A+ / A−</button></div>
+  <div class="item"><div class="item-icon">🎓</div><div class="item-main"><b>Parent Academy</b><small>Ата-аналарға арналған білім</small></div><button class="btn light small" onclick="go('academy')">Ашу</button></div>
+  <div class="item"><div class="item-icon">☎</div><div class="item-main"><b>Important Contacts</b><small>Сенімді байланыстар</small></div><button class="btn light small" onclick="go('contacts')">Ашу</button></div>
+  <div class="item"><div class="item-icon">⭐</div><div class="item-main"><b>Family Progress</b><small>Жетістіктер</small></div><button class="btn light small" onclick="go('progress')">Ашу</button></div>
+ </div>
+ <div class="notice">Профиль мен жазбалар осы браузерде сақталады. Ортақ немесе қоғамдық құрылғыда жеке деректерді енгізбеңіз.</div>
+</section>
+
+<nav class="bottom">
+ <button class="nav active" data-id="home" onclick="go('home')"><span>⌂</span>Home</button>
+ <button class="nav" data-id="advice" onclick="go('advice')"><span>♡</span>Advice</button>
+ <button class="nav add" data-id="measurements" onclick="go('measurements')"><span>＋</span>Track</button>
+ <button class="nav" data-id="reminders" onclick="go('reminders')"><span>▤</span>Calendar</button>
+ <button class="nav" data-id="profile" onclick="go('profile')"><span>♙</span>Profile</button>
+</nav>
+</div>
+<div id="toast"></div>
+
+<script>
+// APP URL: GitHub Pages сілтемесін кейін осында енгізіңіз.
+const APP_URL = "";
+if(APP_URL.trim()){
+ document.getElementById('qrCode').innerHTML=
+ '<img alt="BALA CARE QR" src="https://api.qrserver.com/v1/create-qr-code/?size=420x420&data='+encodeURIComponent(APP_URL)+'">';
+}
+function enterApp(){
+ document.getElementById('qrCover').style.display='none';
+ document.getElementById('app').style.display='block';
+ if(!localStorage.getItem('balaOnboard')){
+  document.getElementById('onboarding').classList.add('show');
+ }
+ updateStats();
+}
+function finishOnboarding(){
+ document.getElementById('onboarding').classList.remove('show');
+ localStorage.setItem('balaOnboard','yes');
+}
+function go(id){
+ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+ const el=document.getElementById(id);
+ if(el)el.classList.add('active');
+ document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.id===id));
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function toast(msg){
+ let t=document.getElementById('toast');t.textContent=msg;t.style.display='block';
+ clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display='none',2200);
+}
+function getData(key){try{return JSON.parse(localStorage.getItem('bala_'+key)||'[]')}catch(e){return []}}
+function setData(key,data){localStorage.setItem('bala_'+key,JSON.stringify(data))}
+function updateStats(){
+ document.getElementById('statRem').textContent=getData('reminders').length;
+ document.getElementById('statMeasure').textContent=getData('measures').length;
+ document.getElementById('statPoints').textContent=localStorage.getItem('bala_points')||0;
+ document.getElementById('pointsDisplay').textContent=(localStorage.getItem('bala_points')||0)+' ⭐';
+ document.getElementById('pointsBar').style.width=Math.min(100,(Number(localStorage.getItem('bala_points'))||0)*5)+'%';
+}
+function addPoints(n){
+ localStorage.setItem('bala_points',(Number(localStorage.getItem('bala_points'))||0)+n);
+ updateStats();
+}
+function saveProfile(){
+ let name=document.getElementById('profileName').value.trim();
+ let birth=document.getElementById('profileBirth').value;
+ if(!name){toast('Баланың атын енгізіңіз');return}
+ localStorage.setItem('bala_name',name);
+ localStorage.setItem('bala_birth',birth);
+ updateProfile();toast('Профиль сақталды ♡');
+}
+function updateProfile(){
+ let name=localStorage.getItem('bala_name')||'Кішкентайыңыз';
+ let birth=localStorage.getItem('bala_birth')||'';
+ document.getElementById('homeName').textContent=name;
+ document.getElementById('profileName').value=localStorage.getItem('bala_name')||'';
+ document.getElementById('profileBirth').value=birth;
+ if(birth){
+  let d=new Date(birth+'T00:00:00'),now=new Date();
+  let months=(now.getFullYear()-d.getFullYear())*12+now.getMonth()-d.getMonth();
+  document.getElementById('homeAge').textContent=months>=0?Math.floor(months/12)+' жас '+months%12+' ай':'Туған күнді тексеріңіз';
+ }else document.getElementById('homeAge').textContent='Туған күн енгізілмеген';
+}
+function filterArticles(type,btn){
+ document.querySelectorAll('#articles .article').forEach(a=>a.style.display=(type==='all'||a.dataset.type===type)?'block':'none');
+ document.querySelectorAll('.tabs .chip').forEach(b=>b.classList.remove('active'));
+ btn.classList.add('active');
+}
+function completeActivity(btn){
+ if(btn.dataset.done==='yes'){toast('Бұл тапсырма орындалған');return}
+ btn.dataset.done='yes';btn.textContent='✓ Орындалды';btn.classList.add('light');
+ addPoints(1);toast('Керемет! +1 ұпай ⭐');
+}
+function addMilestone(){
+ let name=document.getElementById('milestoneName').value.trim();
+ let date=document.getElementById('milestoneDate').value;
+ if(!name){toast('Жетістік атауын енгізіңіз');return}
+ let arr=getData('milestones');arr.unshift({name,date:date||'Бүгін'});setData('milestones',arr);
+ renderMilestones();document.getElementById('milestoneName').value='';addPoints(2);toast('Жетістік сақталды!');
+}
+function renderMilestones(){
+ let box=document.getElementById('milestones');box.innerHTML='';
+ getData('milestones').forEach(m=>{
+  let d=document.createElement('div');d.className='item';
+  d.innerHTML='<div class="item-icon">🌟</div>';
+  let info=document.createElement('div');info.className='item-main';
+  let b=document.createElement('b');b.textContent=m.name;
+  let s=document.createElement('small');s.textContent=m.date;
+  info.append(b,s);d.append(info);box.append(d);
+ });
+}
+function saveMeasure(){
+ let w=Number(document.getElementById('weightInput').value);
+ let h=Number(document.getElementById('heightInput').value);
+ let date=document.getElementById('measureDate').value||new Date().toISOString().slice(0,10);
+ if(w<=0||h<=0||!w||!h){toast('Бой мен салмақты дұрыс енгізіңіз');return}
+ let arr=getData('measures');arr.unshift({w,h,date});setData('measures',arr);
+ renderMeasures();go('measurements');toast('Өлшем сақталды');
+}
+function renderMeasures(){
+ let arr=getData('measures');
+ document.getElementById('recordCount').textContent=arr.length;
+ if(arr[0]){
+  document.getElementById('weightDisplay').textContent=arr[0].w;
+  document.getElementById('heightDisplay').textContent=arr[0].h;
+ }
+ let box=document.getElementById('measureHistory');box.innerHTML='';
+ if(!arr.length){box.innerHTML='<p class="muted">Әзірге жазба жоқ.</p>';return}
+ arr.forEach(m=>{
+  let d=document.createElement('div');d.className='item';
+  d.innerHTML='<div class="item-icon">📏</div>';
+  let info=document.createElement('div');info.className='item-main';
+  let b=document.createElement('b');b.textContent=m.w+' кг · '+m.h+' см';
+  let s=document.createElement('small');s.textContent=m.date;
+  info.append(b,s);d.append(info);box.append(d);
+ });
+}
+function addReminder(){
+ let name=document.getElementById('remName').value.trim(),date=document.getElementById('remDate').value;
+ if(!name||!date){toast('Атауы мен күнін енгізіңіз');return}
+ let arr=getData('reminders');arr.push({name,date});arr.sort((a,b)=>a.date.localeCompare(b.date));setData('reminders',arr);
+ document.getElementById('remName').value='';document.getElementById('remDate').value='';
+ renderReminders();updateStats();toast('Күнтізбеге қосылды');
+}
+function renderReminders(){
+ let box=document.getElementById('remList');box.innerHTML='';
+ let arr=getData('reminders');
+ if(!arr.length){box.innerHTML='<p class="muted">Әзірге оқиға жоқ.</p>';return}
+ arr.forEach((r,i)=>{
+  let d=document.createElement('div');d.className='item';
+  d.innerHTML='<div class="item-icon">📅</div>';
+  let info=document.createElement('div');info.className='item-main';
+  let b=document.createElement('b');b.textContent=r.name;
+  let s=document.createElement('small');s.textContent=r.date;
+  let del=document.createElement('button');del.className='btn light small';del.textContent='Жою';
+  del.onclick=()=>{let a=getData('reminders');a.splice(i,1);setData('reminders',a);renderReminders();updateStats()};
+  info.append(b,s);d.append(info,del);box.append(d);
+ });
+}
+function addMemory(){
+ let title=document.getElementById('memoryTitle').value.trim();
+ let text=document.getElementById('memoryText').value.trim();
+ let file=document.getElementById('memoryPhoto').files[0];
+ if(!title&&!text&&!file){toast('Естелікке мәлімет енгізіңіз');return}
+ let save=(photo)=>{
+  let arr=getData('memories');arr.unshift({title,text,photo});
+  try{setData('memories',arr);renderMemories();addPoints(2);toast('Естелік сақталды ♡')}
+  catch(e){toast('Фото тым үлкен. Кішірек фото таңдаңыз.')}
+  document.getElementById('memoryTitle').value='';
+  document.getElementById('memoryText').value='';
+  document.getElementById('memoryPhoto').value='';
+ };
+ if(file){
+  let reader=new FileReader();reader.onload=e=>save(e.target.result);reader.readAsDataURL(file);
+ }else save('');
+}
+function renderMemories(){
+ let box=document.getElementById('memoryList');box.innerHTML='';
+ getData('memories').forEach(m=>{
+  let c=document.createElement('div');c.className='card';
+  if(m.photo){let img=document.createElement('img');img.src=m.photo;img.alt='Естелік фотосы';img.style.cssText='width:100%;height:110px;object-fit:cover;border-radius:13px';c.append(img)}
+  let b=document.createElement('b');b.textContent=m.title||'Отбасылық естелік';
+  let p=document.createElement('p');p.textContent=m.text||'';
+  c.append(b,p);box.append(c);
+ });
+}
+function specialistInfo(name){
+ const info={
+ 'Педиатр':'Баланың жалпы денсаулығын бағалап, профилактикалық бақылау жүргізеді.',
+ 'Логопед':'Сөйлеу және тілдік дағдыларды дамытуға көмектеседі.',
+ 'Психолог':'Эмоциялық және әлеуметтік даму бойынша қолдау көрсетеді.',
+ 'Генетик':'Тұқым қуалайтын ерекшеліктер мен генетикалық кеңес туралы ақпарат береді.'
+ };
+ alert(name+': '+info[name]+'\n\nБұл бөлім ақпараттық мақсатта.');
+}
+const qs=[
+ {q:'Балалардың даму қарқыны бірдей бола ма?',a:['Иә','Жоқ'],c:1,e:'Әр баланың даму қарқыны жеке болуы мүмкін.'},
+ {q:'Жоспарлы тексерулер не үшін қажет?',a:['Денсаулықты бақылау үшін','Тек құжат үшін'],c:0,e:'Жоспарлы тексерулер денсаулықты бақылауға көмектеседі.'},
+ {q:'Дамуына қатысты алаңдаушылық болса не істеу керек?',a:['Ұзақ күту','Маманмен кеңесу'],c:1,e:'Педиатрмен немесе тиісті маманмен кеңескен дұрыс.'},
+ {q:'Генетикалық ерекшелік ата-ананың кінәсі ме?',a:['Иә','Жоқ'],c:1,e:'Генетикалық ерекшеліктерді кінәмен байланыстыруға болмайды.'},
+ {q:'Интернеттегі тест диагноз қоя ала ма?',a:['Иә','Жоқ'],c:1,e:'Диагнозды тиісті білімі бар маман анықтайды.'}
+];
+let qi=0,score=0,answered=false;
+function renderQuiz(){
+ let q=qs[qi];answered=false;
+ document.getElementById('quizNumber').textContent='QUESTION '+(qi+1)+' / '+qs.length;
+ document.getElementById('quizBar').style.width=((qi+1)/qs.length*100)+'%';
+ document.getElementById('quizQuestion').textContent=q.q;
+ let box=document.getElementById('quizOptions');box.innerHTML='';
+ q.a.forEach((a,i)=>{
+  let b=document.createElement('button');b.className='btn light full';b.style.textAlign='left';b.textContent=a;
+  b.onclick=()=>answerQuiz(i);box.append(b);
+ });
+ document.getElementById('quizFeedback').style.display='none';
+ document.getElementById('quizNext').style.display='none';
+}
+function answerQuiz(i){
+ if(answered)return;answered=true;
+ let q=qs[qi];if(i===q.c)score++;
+ let f=document.getElementById('quizFeedback');f.style.display='block';
+ f.textContent=(i===q.c?'Дұрыс жауап! ':'Қайта қарап көріңіз. ')+q.e;
+ document.getElementById('quizNext').style.display='block';
+ document.getElementById('quizNext').textContent=qi===qs.length-1?'Нәтиже':'Келесі сұрақ';
+}
+function nextQuiz(){
+ qi++;
+ if(qi>=qs.length){
+  document.getElementById('quizQuestion').textContent='Тест аяқталды!';
+  document.getElementById('quizOptions').innerHTML='<h1>'+score+' / '+qs.length+' ⭐</h1><p>Білімді үнемі толықтыру маңызды!</p>';
+  document.getElementById('quizFeedback').style.display='none';
+  document.getElementById('quizNext').textContent='Қайта өту';
+  document.getElementById('quizNext').onclick=()=>{qi=0;score=0;document.getElementById('quizNext').onclick=nextQuiz;renderQuiz()};
+  addPoints(score);return;
+ }
+ renderQuiz();
+}
+function quickAsk(q){document.getElementById('chatInput').value=q;sendChat()}
+function sendChat(){
+ let input=document.getElementById('chatInput'),q=input.value.trim();if(!q)return;
+ let box=document.getElementById('chatMessages');
+ let user=document.createElement('div');user.className='chat user';user.textContent=q;box.append(user);
+ let lower=q.toLowerCase(),answer='Бұл тақырып бойынша нақты жеке кеңес алу үшін педиатрмен немесе тиісті маманмен кеңескен дұрыс. Мен жалпы ақпарат бере аламын.';
+ if(lower.includes('генет'))answer='Генетикалық кеңес тұқым қуалайтын ерекшеліктер мен отбасылық анамнезді түсінуге көмектеседі. Қажетті тексерулерді генетик жеке жағдайға қарай ұсынады.';
+ else if(lower.includes('даму'))answer='Баланың дамуын уақыт бойынша бақылап, жаңа дағдыларын белгілеп отыру пайдалы. Әр баланың даму қарқыны жеке. Алаңдаушылық болса, педиатрмен кеңесіңіз.';
+ else if(lower.includes('профилактик')||lower.includes('тексер'))answer='Профилактикалық тексерулер баланың жалпы денсаулығын бақылауға көмектеседі. Тексеру кестесін педиатрмен нақтылаған дұрыс.';
+ else if(lower.includes('логопед')||lower.includes('сөйле'))answer='Логопед сөйлеу және тілдік дағдыларды бағалап, дамытуға көмектеседі. Қажет болса, педиатрдан жолдама сұрауға болады.';
+ let bot=document.createElement('div');bot.className='chat';bot.textContent=answer;box.append(bot);
+ input.value='';box.scrollIntoView({behavior:'smooth',block:'end'});
+}
+function addContact(){
+ let name=document.getElementById('contactName').value.trim(),phone=document.getElementById('contactPhone').value.trim();
+ if(!name||!phone){toast('Атау мен нөмірді енгізіңіз');return}
+ let arr=getData('contacts');arr.push({name,phone});setData('contacts',arr);
+ document.getElementById('contactName').value='';document.getElementById('contactPhone').value='';
+ renderContacts();toast('Байланыс сақталды');
+}
+function renderContacts(){
+ let box=document.getElementById('contactList');box.innerHTML='';
+ let arr=getData('contacts');
+ if(!arr.length){box.innerHTML='<p class="muted">Әзірге байланыс жоқ.</p>';return}
+ arr.forEach(c=>{
+  let d=document.createElement('div');d.className='item';
+  d.innerHTML='<div class="item-icon">☎</div>';
+  let info=document.createElement('div');info.className='item-main';
+  let b=document.createElement('b');b.textContent=c.name;
+  let s=document.createElement('small');s.textContent=c.phone;
+  info.append(b,s);d.append(info);box.append(d);
+ });
+}
+function toggleFont(){
+ document.body.style.fontSize=document.body.dataset.large==='yes'?'':'18px';
+ document.body.dataset.large=document.body.dataset.large==='yes'?'no':'yes';
+ toast('Қаріп өлшемі өзгертілді');
+}
+function changeLanguage(){
+ let lang=document.getElementById('language').value;
+ if(lang==='kk')toast('Қазақша интерфейс таңдалды');
+ if(lang==='ru')toast('Демо: русский перевод доступен не для всех разделов');
+ if(lang==='en')toast('Demo: English translation is not available for every section');
+}
+updateProfile();renderMilestones();renderMeasures();renderReminders();renderMemories();renderContacts();updateStats();renderQuiz();
+</script>
+</body>
+</html>
